@@ -6,7 +6,6 @@ import {
   text,
   timestamp,
   foreignKey,
-  integer,
 } from "drizzle-orm/pg-core";
 
 export const users = pgTable(
@@ -39,7 +38,6 @@ export const posts = pgTable(
       .defaultNow()
       .notNull(),
     publishedAt: timestamp("published_at", { mode: "string" }),
-    likes: integer().default(0),
   },
   (table) => [
     foreignKey({
