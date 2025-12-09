@@ -7,6 +7,8 @@ import {
   timestamp,
   foreignKey,
 } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { stat } from "fs";
 
 export const users = pgTable(
   "users",
@@ -31,6 +33,9 @@ export const posts = pgTable(
     title: varchar({ length: 255 }).notNull(),
     content: text(),
     authorId: uuid("author_id"),
+    status: varchar({ length: 50 })
+      .default(sql`'draft'`)
+      .notNull(),
     createdAt: timestamp("created_at", { mode: "string" })
       .defaultNow()
       .notNull(),
